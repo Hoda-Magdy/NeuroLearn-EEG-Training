@@ -1,6 +1,6 @@
-# Mind Over Machine
+# NeuroLearn
 
-A gamified training program for brain-computer interface (BCI) control. The aim is to compare training methods, raise the level of control a new user can reach, and show that control on a continuous task: piloting a mini-car or another small robot.
+Mind Over Machine’s gamified training program for brain-computer interface (BCI) control. The aim is to compare training methods, raise the level of control a new user can reach, and show that control on a continuous task: piloting a mini-car or another small robot.
 
 This repository is the public home of that project. It is an expression of interest for the WeBios and Arabs in Neuroscience biomedical-sensing hackathon, expected in early 2027 (online training, then an in-person event in Egypt). The form does not confirm a place, travel support, or equipment. There is no completed experiment and no performance number in this repository yet.
 
@@ -51,13 +51,26 @@ Members have trained in psychology, behavioral neuroscience, bioinformatics, com
 
 Team members have collected ECG and EMG during medical training, and EEG for a study of sleep deprivation and concentration in medical students. Hospitals named on the expression of interest: Elite, 57357, Mabaret el Asafra, Saraya, and a site written there as “in alte Georgia.” That dataset is not published. The team has not named a portable headset it already holds. Organizers are considering on-site Muse access at AUC in Cairo or AASTMT in Alexandria. The team’s travel origin for an in-person event is New Cairo.
 
-The expression of interest points at [Mazen-Nassef/NeuroLearn-EEG-Training](https://github.com/Mazen-Nassef/NeuroLearn-EEG-Training). As of 2 December 2026 that repository contains only the title line of a README. This file is the README that should replace it. Hoda’s GitHub account needs commits on that repository. A second empty project under another username does not help.
+The expression of interest still links to [Mazen-Nassef/NeuroLearn-EEG-Training](https://github.com/Mazen-Nassef/NeuroLearn-EEG-Training), which on 2 December 2026 contained only a title line. This repository is the project that link should point to.
 
-## What will be committed here
+## Scoring continuous control
 
-Code lands as the training produces it, in this order:
+`neurolearn.scoring` defines “better control” before any session is run.
 
-1. A written protocol: the training conditions being compared, the continuous-control task, and what “better control” means before any accuracy number is computed.
+- `tracking_rmse` is the root mean squared error between the command and the target path. A perfect track is 0.
+- `fraction_inside` is the share of samples inside a lane or target band. For evenly spaced samples, that share is the fraction of time on target.
+
+Both functions score the car or cursor, not the EEG. No user has been scored.
+
+Run the checks from the repository root:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+## What lands next
+
+1. The outcome definition is in `neurolearn/scoring.py`. The training conditions themselves are not chosen yet.
 2. A reproducible processing path (Python, MNE) for the signal the team actually records or is given. Public sample data is fine for the first pipeline test, and will be labeled as sample data.
 3. A decoder whose output is a control signal, with the evaluation written next to the figure.
 4. The game or robot demo, only after that control signal exists.

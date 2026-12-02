@@ -1,0 +1,2 @@
+# Runtime has no third-party packages. Tests use the standard library.
+# When a recorded session exists, pin MNE and NumPy here before the pipeline.
